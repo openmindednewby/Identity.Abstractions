@@ -62,4 +62,10 @@ public interface IUserManagementService
     /// Revoke (terminate) a specific user session.
     /// </summary>
     Task<bool> RevokeSessionAsync(string userId, string sessionId, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Ask the identity provider to email the user a link to set their own password.
+    /// </summary>
+    Task<bool> SendSetPasswordEmailAsync(string userId, CancellationToken cancellationToken = default) =>
+        Task.FromException<bool>(new NotSupportedException($"{GetType().Name} does not send set-password emails."));
 }
