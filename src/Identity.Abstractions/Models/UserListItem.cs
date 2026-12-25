@@ -54,4 +54,9 @@ public class UserListItem
     /// Tenant ID the user belongs to
     /// </summary>
     public string? TenantId { get; set; }
+
+    /// <summary>
+    /// Actions the provider still requires of the user, e.g. UPDATE_PASSWORD while an invitation is unaccepted
+    /// </summary>
+    public List<string> RequiredActions { get; set; } = new();
 }
